@@ -1,0 +1,12 @@
+-- AlterTable
+ALTER TABLE "Person" ALTER COLUMN "armas" SET DEFAULT '',
+ALTER COLUMN "estilo_de_luta" SET DEFAULT '',
+ALTER COLUMN "habilidade" SET DEFAULT '',
+ALTER COLUMN "idade" SET DEFAULT 0,
+ALTER COLUMN "peso" SET DEFAULT 0.0,
+ALTER COLUMN "raca" SET DEFAULT '',
+ALTER COLUMN "sexo" SET DEFAULT '',
+ALTER COLUMN "classe" SET DEFAULT '';
+
+-- AlterTable
+ALTER TABLE "User" ADD COLUMN     "token" TEXT;

@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Person {
+  id              Int      @id @default(autoincrement())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Basic Info
+  nome            String
+  sobrenome       String?
+  codinome        String?
+  image           String   @default("default.jpg")
+  ocupacao        String?
+  idade           String?  // String to allow "56 anos"
+  altura          String?  // String to allow "1,80 m"
+  peso            String?  // String to allow "105 kg"
+  raca            String?
+  sexo            String?
+  habilidadeInfo  String?  // Renamed from habilidade to avoid conflict if any, or just habilidade
+  estilo          String?  // Estilo de luta
+  
+  // Attributes (Int) - Defaulting to 0
+  ataque          Int      @default(0)
+  defesa          Int      @default(0)
+  vida            Int      @default(0)
+  agilidade       Int      @default(0)
+  magia           Int      @default(0)
+  inteligencia    Int      @default(0)
+  
+  // Complex Data (Stored as JSON for flexibility)
+  armas           Json?    // Array of weapon objects
+  itens           Json?    // Array of item objects
+  tecnicas        Json?    // Array of technique objects
+  filiacao        Json?    // Object or Array of relations
+  
+  // Biography
+  personalidade   String?  @db.Text
+  historia        String?  @db.Text
+  vozReference    String?  // "Donato (Tom 0.76)"
+  
+  // Legacy/Other fields from original model (kept if needed, mapped or optional)
+  image2          String   @default("default.jpg")
+  classe          String   @default("")
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  nome String
+  email String @unique
+  password String
+  token String?
+}
